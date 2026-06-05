@@ -1,0 +1,1187 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>For Dad 💙</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;1,400&family=Cormorant+Garamond:ital,wght@0,300;0,400;1,300;1,400&family=Dancing+Script:wght@400;700&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --navy: #0a0e27;
+    --deep: #060918;
+    --gold: #f5c842;
+    --soft-gold: #fde68a;
+    --rose: #f9a8d4;
+    --lavender: #c4b5fd;
+    --mint: #6ee7b7;
+    --star-white: #fffde7;
+    --cream: #fef9ef;
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  body {
+    background: var(--deep);
+    font-family: 'Cormorant Garamond', serif;
+    color: var(--cream);
+    overflow-x: hidden;
+    cursor: default;
+  }
+
+  /* ===== STARS BACKGROUND ===== */
+  #stars-canvas {
+    position: fixed;
+    top: 0; left: 0;
+    width: 100%; height: 100%;
+    z-index: 0;
+    pointer-events: none;
+  }
+
+  /* ===== SECTIONS ===== */
+  section {
+    position: relative;
+    z-index: 1;
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    padding: 40px 20px;
+  }
+
+  /* ===== SECTION 1: FLOWER HEART ===== */
+  #section-intro {
+    overflow: hidden;
+    gap: 30px;
+  }
+
+  #flower-stage {
+    position: relative;
+    width: 420px;
+    height: 400px;
+    max-width: 95vw;
+    flex-shrink: 0;
+  }
+
+  .flower {
+    position: absolute;
+    font-size: 1.8rem;
+    opacity: 0;
+    transform: scale(0) rotate(0deg);
+    transition: none;
+    filter: drop-shadow(0 0 6px rgba(255,200,100,0.6));
+  }
+
+  .flower.bloom {
+    animation: bloomFlower 0.6s cubic-bezier(.18,.89,.32,1.28) forwards;
+  }
+
+  @keyframes bloomFlower {
+    0% { opacity:0; transform: scale(0) rotate(-180deg) translateY(40px); }
+    70% { opacity:1; transform: scale(1.2) rotate(10deg) translateY(-5px); }
+    100% { opacity:1; transform: scale(1) rotate(0deg) translateY(0); }
+  }
+
+  #heart-text {
+    text-align: center;
+    opacity: 0;
+    pointer-events: none;
+  }
+
+  #heart-text.show {
+    animation: fadeInUp2 1.2s ease forwards;
+  }
+
+  @keyframes fadeInUp2 {
+    0% { opacity:0; transform: translateY(20px) scale(0.9); }
+    100% { opacity:1; transform: translateY(0) scale(1); }
+  }
+
+  #heart-text h1 {
+    font-family: 'Dancing Script', cursive;
+    font-size: clamp(1.6rem, 5vw, 2.6rem);
+    color: var(--soft-gold);
+    text-shadow: 0 0 20px rgba(245,200,66,0.8), 0 0 40px rgba(245,200,66,0.4);
+    line-height: 1.5;
+  }
+
+  #heart-text p {
+    font-family: 'Dancing Script', cursive;
+    font-size: clamp(1.1rem, 3.5vw, 1.7rem);
+    color: var(--rose);
+    text-shadow: 0 0 15px rgba(249,168,212,0.8);
+    margin-top: 8px;
+  }
+
+  /* ===== SECTION 2: PIN ===== */
+  #section-pin {
+    background: radial-gradient(ellipse at center, rgba(20,30,80,0.7) 0%, transparent 70%);
+  }
+
+  .pin-box {
+    background: rgba(255,255,255,0.04);
+    border: 1px solid rgba(245,200,66,0.25);
+    border-radius: 24px;
+    padding: 50px 40px;
+    text-align: center;
+    backdrop-filter: blur(10px);
+    max-width: 420px;
+    width: 100%;
+    box-shadow: 0 0 60px rgba(245,200,66,0.08);
+  }
+
+  .pin-box h2 {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.8rem;
+    color: var(--soft-gold);
+    margin-bottom: 12px;
+  }
+
+  .pin-box .subtitle {
+    font-size: 1rem;
+    color: var(--lavender);
+    font-style: italic;
+    margin-bottom: 30px;
+    opacity: 0.8;
+  }
+
+  .pin-dots {
+    display: flex;
+    gap: 16px;
+    justify-content: center;
+    margin-bottom: 30px;
+  }
+
+  .pin-dot {
+    width: 20px; height: 20px;
+    border-radius: 50%;
+    border: 2px solid var(--gold);
+    background: transparent;
+    transition: background 0.3s;
+  }
+
+  .pin-dot.filled {
+    background: var(--gold);
+    box-shadow: 0 0 12px var(--gold);
+  }
+
+  .pin-keypad {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 12px;
+    max-width: 240px;
+    margin: 0 auto 20px;
+  }
+
+  .pin-key {
+    background: rgba(255,255,255,0.06);
+    border: 1px solid rgba(245,200,66,0.2);
+    border-radius: 14px;
+    color: var(--cream);
+    font-family: 'Playfair Display', serif;
+    font-size: 1.4rem;
+    padding: 16px;
+    cursor: pointer;
+    transition: all 0.15s;
+    user-select: none;
+  }
+
+  .pin-key:hover { background: rgba(245,200,66,0.15); border-color: var(--gold); }
+  .pin-key:active { transform: scale(0.93); }
+
+  .pin-delete {
+    grid-column: 3;
+    font-size: 1rem;
+  }
+
+  .pin-zero { grid-column: 2; }
+
+  .pin-hint {
+    font-size: 0.85rem;
+    color: rgba(196,181,253,0.5);
+    font-style: italic;
+    margin-top: 12px;
+  }
+
+  .pin-error {
+    color: #f87171;
+    font-size: 0.9rem;
+    margin-top: 10px;
+    animation: shake 0.4s ease;
+  }
+
+  @keyframes shake {
+    0%,100% { transform: translateX(0); }
+    20%,60% { transform: translateX(-8px); }
+    40%,80% { transform: translateX(8px); }
+  }
+
+  /* ===== SECTION 3: JAR ===== */
+  #section-jar {
+    gap: 30px;
+  }
+
+  .jar-container {
+    text-align: center;
+    cursor: pointer;
+    user-select: none;
+  }
+
+  .jar-svg {
+    width: 160px;
+    filter: drop-shadow(0 0 20px rgba(245,200,66,0.4));
+    transition: transform 0.15s;
+  }
+
+  .jar-container:hover .jar-svg { transform: scale(1.03); }
+
+  .jar-shake {
+    animation: jarShake 0.5s ease;
+  }
+
+  @keyframes jarShake {
+    0%,100% { transform: rotate(0deg) scale(1); }
+    15% { transform: rotate(-12deg) scale(1.05); }
+    30% { transform: rotate(12deg) scale(1.05); }
+    45% { transform: rotate(-8deg) scale(1.02); }
+    60% { transform: rotate(8deg) scale(1.02); }
+    75% { transform: rotate(-4deg); }
+  }
+
+  .jar-label {
+    font-family: 'Dancing Script', cursive;
+    font-size: 1.3rem;
+    color: var(--soft-gold);
+    margin-top: 16px;
+    text-shadow: 0 0 10px rgba(245,200,66,0.5);
+  }
+
+  .jar-message {
+    display: none;
+    font-family: 'Dancing Script', cursive;
+    font-size: 1.4rem;
+    color: var(--mint);
+    text-shadow: 0 0 10px rgba(110,231,183,0.6);
+    animation: fadeInUp 0.8s ease;
+    text-align: center;
+    max-width: 320px;
+    cursor: pointer;
+    text-decoration: underline dotted rgba(110,231,183,0.4);
+  }
+
+  @keyframes fadeInUp {
+    0% { opacity:0; transform: translateY(20px); }
+    100% { opacity:1; transform: translateY(0); }
+  }
+
+  /* FLIP CARD */
+  .flip-wrapper {
+    display: none;
+    perspective: 1000px;
+    width: 360px;
+    max-width: 90vw;
+    height: 220px;
+  }
+
+  .flip-card {
+    width: 100%; height: 100%;
+    position: relative;
+    transform-style: preserve-3d;
+    transition: transform 1s cubic-bezier(.4,0,.2,1);
+    cursor: pointer;
+  }
+
+  .flip-card.flipped { transform: rotateY(180deg); }
+
+  .flip-front, .flip-back {
+    position: absolute; inset: 0;
+    border-radius: 20px;
+    backface-visibility: hidden;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 30px;
+    text-align: center;
+  }
+
+  .flip-front {
+    background: linear-gradient(135deg, rgba(245,200,66,0.15), rgba(196,181,253,0.1));
+    border: 1px solid rgba(245,200,66,0.3);
+    font-family: 'Dancing Script', cursive;
+    font-size: 1.3rem;
+    color: var(--soft-gold);
+  }
+
+  .flip-back {
+    background: linear-gradient(135deg, rgba(249,168,212,0.2), rgba(110,231,183,0.1));
+    border: 1px solid rgba(249,168,212,0.3);
+    transform: rotateY(180deg);
+    font-family: 'Playfair Display', serif;
+    font-style: italic;
+    font-size: 1.15rem;
+    color: var(--cream);
+    line-height: 1.7;
+  }
+
+  /* ===== SECTION 4: BOUQUET ===== */
+  #section-bouquet {
+    gap: 40px;
+  }
+
+  .bouquet-title {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(1.2rem, 3.5vw, 1.8rem);
+    color: var(--soft-gold);
+    text-align: center;
+    font-style: italic;
+    text-shadow: 0 0 20px rgba(245,200,66,0.4);
+  }
+
+  #bouquet-stage {
+    position: relative;
+    width: 460px;
+    max-width: 96vw;
+    height: 210px;
+  }
+
+  .bouquet-flower {
+    position: absolute;
+    font-size: clamp(1.5rem, 3.5vw, 2.2rem);
+    opacity: 0;
+    animation: bouquetBloom 0.8s cubic-bezier(.18,.89,.32,1.28) forwards;
+    filter: drop-shadow(0 0 8px rgba(255,180,100,0.5));
+  }
+
+  @keyframes bouquetBloom {
+    0% { opacity:0; transform: scale(0) rotate(-90deg); }
+    80% { opacity:1; transform: scale(1.15) rotate(5deg); }
+    100% { opacity:1; transform: scale(1) rotate(0deg); }
+  }
+
+  /* ===== SECTION 5: FORTUNE COOKIES ===== */
+  #section-fortune {
+    gap: 40px;
+  }
+
+  .fortune-title {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(1.2rem, 3.5vw, 1.8rem);
+    color: var(--soft-gold);
+    font-style: italic;
+    text-shadow: 0 0 20px rgba(245,200,66,0.4);
+  }
+
+  .cookies-row {
+    display: flex;
+    gap: 30px;
+    flex-wrap: wrap;
+    justify-content: center;
+    align-items: flex-end;
+  }
+
+  .cookie-wrap {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 16px;
+    cursor: pointer;
+  }
+
+  .cookie-svg {
+    width: 110px;
+    filter: drop-shadow(0 4px 12px rgba(245,200,66,0.3));
+    transition: transform 0.2s;
+  }
+
+  .cookie-wrap:hover .cookie-svg { transform: scale(1.06) rotate(-3deg); }
+
+  .cookie-broken {
+    display: none;
+    flex-direction: column;
+    align-items: center;
+    gap: 12px;
+    animation: fadeInScale2 0.5s ease;
+  }
+
+  @keyframes fadeInScale2 {
+    0% { opacity:0; transform: scale(0.7); }
+    100% { opacity:1; transform: scale(1); }
+  }
+
+  .cookie-msg {
+    font-family: 'Dancing Script', cursive;
+    font-size: 1.2rem;
+    color: var(--mint);
+    text-align: center;
+    max-width: 160px;
+    text-shadow: 0 0 10px rgba(110,231,183,0.5);
+    background: rgba(255,255,255,0.05);
+    border: 1px solid rgba(110,231,183,0.2);
+    border-radius: 12px;
+    padding: 12px 16px;
+  }
+
+  /* ===== SECTION 6: PIÑATA ===== */
+  #section-pinata {
+    gap: 30px;
+    overflow: hidden;
+    position: relative;
+  }
+
+  .pinata-title {
+    font-family: 'Dancing Script', cursive;
+    font-size: 1.3rem;
+    color: var(--lavender);
+    font-style: italic;
+    text-align: center;
+    text-shadow: 0 0 10px rgba(196,181,253,0.5);
+  }
+
+  #pinata-svg-wrap {
+    cursor: pointer;
+    position: relative;
+    display: inline-block;
+  }
+
+  #pinata-svg {
+    width: 200px;
+    filter: drop-shadow(0 0 20px rgba(249,168,212,0.5));
+    transition: transform 0.1s;
+    user-select: none;
+  }
+
+  #pinata-svg.hit {
+    animation: pinataHit 0.3s ease;
+  }
+
+  @keyframes pinataHit {
+    0%,100% { transform: rotate(0deg); }
+    25% { transform: rotate(-15deg) scale(1.05); }
+    75% { transform: rotate(15deg) scale(1.05); }
+  }
+
+  #hit-counter {
+    font-family: 'Playfair Display', serif;
+    font-size: 1rem;
+    color: var(--lavender);
+    text-align: center;
+  }
+
+  .progress-bar-wrap {
+    width: 260px;
+    height: 10px;
+    background: rgba(255,255,255,0.08);
+    border-radius: 10px;
+    overflow: hidden;
+    border: 1px solid rgba(196,181,253,0.2);
+  }
+
+  #progress-fill {
+    height: 100%;
+    width: 0%;
+    background: linear-gradient(90deg, var(--rose), var(--lavender));
+    border-radius: 10px;
+    transition: width 0.3s ease;
+    box-shadow: 0 0 8px rgba(249,168,212,0.6);
+  }
+
+  /* Burst particles */
+  .burst-particle {
+    position: fixed;
+    font-size: 1.8rem;
+    pointer-events: none;
+    z-index: 999;
+    animation: burstFly 1.4s ease forwards;
+  }
+
+  @keyframes burstFly {
+    0% { opacity:1; transform: translate(0,0) scale(1) rotate(0deg); }
+    100% { opacity:0; transform: translate(var(--dx), var(--dy)) scale(0.4) rotate(var(--rot)); }
+  }
+
+  /* Final card */
+  #final-card {
+    display: none;
+    background: linear-gradient(135deg, rgba(249,168,212,0.15), rgba(196,181,253,0.1), rgba(110,231,183,0.1));
+    border: 1px solid rgba(249,168,212,0.4);
+    border-radius: 28px;
+    padding: 40px 36px;
+    max-width: 420px;
+    text-align: center;
+    animation: revealCard 1s ease forwards;
+    box-shadow: 0 0 60px rgba(249,168,212,0.2);
+  }
+
+  @keyframes revealCard {
+    0% { opacity:0; transform: scale(0.5) rotate(-5deg); }
+    70% { transform: scale(1.04) rotate(1deg); }
+    100% { opacity:1; transform: scale(1) rotate(0deg); }
+  }
+
+  #final-card h2 {
+    font-family: 'Dancing Script', cursive;
+    font-size: 2.4rem;
+    color: var(--rose);
+    text-shadow: 0 0 20px rgba(249,168,212,0.8);
+    margin-bottom: 16px;
+  }
+
+  #final-card p {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1.15rem;
+    color: var(--cream);
+    line-height: 1.8;
+    margin-bottom: 12px;
+  }
+
+  #final-card .sig {
+    font-family: 'Dancing Script', cursive;
+    font-size: 1.5rem;
+    color: var(--soft-gold);
+    text-shadow: 0 0 10px rgba(245,200,66,0.5);
+    margin-top: 10px;
+  }
+
+  /* ===== GENERAL ===== */
+  .section-hidden { display: none; }
+
+  .scroll-hint {
+    position: absolute;
+    bottom: 28px;
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 0.9rem;
+    color: rgba(255,255,255,0.3);
+    letter-spacing: 2px;
+    animation: pulse 2s infinite;
+  }
+
+  @keyframes pulse { 0%,100% { opacity:0.3; } 50% { opacity:0.8; } }
+
+  .glow-divider {
+    width: 120px;
+    height: 1px;
+    background: linear-gradient(90deg, transparent, var(--gold), transparent);
+    margin: 0 auto;
+    opacity: 0.4;
+  }
+
+  /* shooting stars */
+  .shooting-star {
+    position: fixed;
+    width: 2px;
+    height: 2px;
+    background: white;
+    border-radius: 50%;
+    pointer-events: none;
+    z-index: 0;
+  }
+
+  .shooting-star::after {
+    content: '';
+    position: absolute;
+    top: 50%;
+    right: 0;
+    transform: translateY(-50%);
+    width: 80px;
+    height: 1px;
+    background: linear-gradient(to left, rgba(255,255,255,0.6), transparent);
+  }
+
+</style>
+</head>
+<body>
+
+<canvas id="stars-canvas"></canvas>
+
+<!-- SECTION 1: INTRO FLOWERS -->
+<section id="section-intro">
+  <div id="flower-stage"></div>
+  <div id="heart-text">
+    <h1>Dear Dad...</h1>
+    <p>This is for you ♡</p>
+  </div>
+  <div class="scroll-hint" id="intro-scroll-hint" style="display:none">scroll down ↓</div>
+</section>
+
+<!-- SECTION 2: PIN -->
+<section id="section-pin" class="section-hidden">
+  <div class="pin-box">
+    <h2>🔐 Enter PIN</h2>
+    <p class="subtitle">to unlock your surprise...</p>
+    <div class="pin-dots">
+      <div class="pin-dot" id="d0"></div>
+      <div class="pin-dot" id="d1"></div>
+      <div class="pin-dot" id="d2"></div>
+      <div class="pin-dot" id="d3"></div>
+    </div>
+    <div class="pin-keypad">
+      <button class="pin-key" onclick="pinPress('1')">1</button>
+      <button class="pin-key" onclick="pinPress('2')">2</button>
+      <button class="pin-key" onclick="pinPress('3')">3</button>
+      <button class="pin-key" onclick="pinPress('4')">4</button>
+      <button class="pin-key" onclick="pinPress('5')">5</button>
+      <button class="pin-key" onclick="pinPress('6')">6</button>
+      <button class="pin-key" onclick="pinPress('7')">7</button>
+      <button class="pin-key" onclick="pinPress('8')">8</button>
+      <button class="pin-key" onclick="pinPress('9')">9</button>
+      <button class="pin-key pin-zero" onclick="pinPress('0')">0</button>
+      <button class="pin-key pin-delete" onclick="pinDelete()">⌫</button>
+    </div>
+    <div id="pin-error" style="display:none" class="pin-error">Wrong PIN 😔 Try again...</div>
+    <p class="pin-hint">hint: it's your dob... 🎂</p>
+  </div>
+</section>
+
+<!-- SECTION 3: JAR -->
+<section id="section-jar" class="section-hidden">
+  <div class="jar-container" id="jar-wrap" onclick="shakeJar()">
+    <svg class="jar-svg" id="jar-svg" viewBox="0 0 120 160" fill="none" xmlns="http://www.w3.org/2000/svg">
+      <!-- Lid -->
+      <rect x="30" y="14" width="60" height="16" rx="8" fill="#f5c842" opacity="0.9"/>
+      <rect x="38" y="8" width="44" height="10" rx="5" fill="#fde68a"/>
+      <!-- Jar body -->
+      <path d="M22 30 Q18 50 18 90 Q18 140 60 145 Q102 140 102 90 Q102 50 98 30 Z" fill="rgba(200,230,255,0.12)" stroke="rgba(245,200,66,0.5)" stroke-width="1.5"/>
+      <!-- Liquid glow -->
+      <ellipse cx="60" cy="100" rx="34" ry="28" fill="rgba(245,200,66,0.07)"/>
+      <!-- Sparkles inside -->
+      <text x="42" y="90" font-size="16">✨</text>
+      <text x="62" y="110" font-size="12">⭐</text>
+      <text x="52" y="128" font-size="10">💫</text>
+      <!-- Label -->
+      <rect x="30" y="68" width="60" height="30" rx="8" fill="rgba(245,200,66,0.1)" stroke="rgba(245,200,66,0.3)" stroke-width="1"/>
+      <text x="60" y="87" text-anchor="middle" fill="#fde68a" font-size="10" font-family="Dancing Script, cursive">magic</text>
+    </svg>
+    <div class="jar-label">Tap on me! 🫙</div>
+  </div>
+
+  <div class="jar-message" id="jar-msg" onclick="showFlipCard()">
+    since the best deserves the best, I made this for you. click me! 🌟
+  </div>
+
+  <div class="flip-wrapper" id="flip-wrapper">
+    <div class="flip-card" id="flip-card" onclick="flipCard()">
+      <div class="flip-front">
+        ✨ Click to reveal... ✨
+      </div>
+      <div class="flip-back">
+        "You are the best dad one could ever ask for and I'm so glad you are my father!"
+      </div>
+    </div>
+  </div>
+
+  <div class="scroll-hint" id="jar-scroll-hint" style="display:none">scroll down ↓</div>
+</section>
+
+<!-- SECTION 4: BOUQUET -->
+<section id="section-bouquet" class="section-hidden">
+  <p class="bouquet-title">A bouquet just for you 🌸</p>
+  <div id="bouquet-stage"></div>
+  <div class="scroll-hint" id="bouquet-scroll-hint" style="display:none">scroll down ↓</div>
+</section>
+
+<!-- SECTION 5: FORTUNE COOKIES -->
+<section id="section-fortune" class="section-hidden">
+  <p class="fortune-title">Three fortune cookies for you 🥠</p>
+  <div class="cookies-row">
+    <div class="cookie-wrap" id="c0" onclick="breakCookie(0)">
+      <svg class="cookie-svg" viewBox="0 0 100 80" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <ellipse cx="50" cy="55" rx="44" ry="22" fill="#c8892a" opacity="0.3"/>
+        <path d="M10 40 Q20 10 50 8 Q80 10 90 40 Q80 65 50 68 Q20 65 10 40Z" fill="#e8a83a"/>
+        <path d="M10 40 Q30 30 50 40 Q70 30 90 40" stroke="#c8892a" stroke-width="2.5" fill="none"/>
+        <ellipse cx="50" cy="40" rx="20" ry="8" fill="#d4922e" opacity="0.4"/>
+        <text x="50" y="44" text-anchor="middle" fill="rgba(255,240,180,0.6)" font-size="10">🌙</text>
+      </svg>
+      <span style="font-family:'Dancing Script',cursive; color:var(--soft-gold); font-size:0.9rem">Cookie #1</span>
+    </div>
+    <div class="cookie-wrap" id="c1" onclick="breakCookie(1)">
+      <svg class="cookie-svg" viewBox="0 0 100 80" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <ellipse cx="50" cy="55" rx="44" ry="22" fill="#c8892a" opacity="0.3"/>
+        <path d="M10 40 Q20 10 50 8 Q80 10 90 40 Q80 65 50 68 Q20 65 10 40Z" fill="#d9973e"/>
+        <path d="M10 40 Q30 30 50 40 Q70 30 90 40" stroke="#b87820" stroke-width="2.5" fill="none"/>
+        <ellipse cx="50" cy="40" rx="20" ry="8" fill="#c4822a" opacity="0.4"/>
+        <text x="50" y="44" text-anchor="middle" fill="rgba(255,240,180,0.6)" font-size="10">⭐</text>
+      </svg>
+      <span style="font-family:'Dancing Script',cursive; color:var(--soft-gold); font-size:0.9rem">Cookie #2</span>
+    </div>
+    <div class="cookie-wrap" id="c2" onclick="breakCookie(2)">
+      <svg class="cookie-svg" viewBox="0 0 100 80" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <ellipse cx="50" cy="55" rx="44" ry="22" fill="#c8892a" opacity="0.3"/>
+        <path d="M10 40 Q20 10 50 8 Q80 10 90 40 Q80 65 50 68 Q20 65 10 40Z" fill="#f0a840"/>
+        <path d="M10 40 Q30 30 50 40 Q70 30 90 40" stroke="#c8892a" stroke-width="2.5" fill="none"/>
+        <ellipse cx="50" cy="40" rx="20" ry="8" fill="#d99030" opacity="0.4"/>
+        <text x="50" y="44" text-anchor="middle" fill="rgba(255,240,180,0.6)" font-size="10">✨</text>
+      </svg>
+      <span style="font-family:'Dancing Script',cursive; color:var(--soft-gold); font-size:0.9rem">Cookie #3</span>
+    </div>
+  </div>
+
+  <!-- Broken cookies revealed inline -->
+  <div id="broken-cookies-row" style="display:flex; gap:30px; flex-wrap:wrap; justify-content:center; margin-top:10px;"></div>
+
+  <div class="scroll-hint" id="fortune-scroll-hint" style="display:none">scroll down ↓</div>
+</section>
+
+<!-- SECTION 6: PIÑATA -->
+<section id="section-pinata" class="section-hidden">
+  <p class="pinata-title">🎊 Almost there... one last surprise awaits!</p>
+
+  <div id="pinata-svg-wrap" onclick="hitPinata()">
+    <svg id="pinata-svg" viewBox="0 0 180 200" fill="none" xmlns="http://www.w3.org/2000/svg">
+      <!-- String -->
+      <line x1="90" y1="0" x2="90" y2="30" stroke="#fde68a" stroke-width="2"/>
+      <!-- Heart body -->
+      <path d="M90 165 L30 100 Q10 70 40 55 Q65 42 90 70 Q115 42 140 55 Q170 70 150 100 Z"
+            fill="url(#pg1)" stroke="rgba(249,168,212,0.6)" stroke-width="1.5"/>
+      <!-- Stripe decorations -->
+      <path d="M90 165 L30 100 Q10 70 40 55 Q65 42 90 70 Q115 42 140 55 Q170 70 150 100 Z"
+            fill="none" stroke="rgba(196,181,253,0.4)" stroke-width="6" stroke-dasharray="12 8"/>
+      <!-- Tassels -->
+      <line x1="60" y1="158" x2="50" y2="180" stroke="#f9a8d4" stroke-width="3" stroke-linecap="round"/>
+      <line x1="72" y1="165" x2="65" y2="188" stroke="#c4b5fd" stroke-width="3" stroke-linecap="round"/>
+      <line x1="90" y1="167" x2="90" y2="190" stroke="#fde68a" stroke-width="3" stroke-linecap="round"/>
+      <line x1="108" y1="165" x2="115" y2="188" stroke="#f9a8d4" stroke-width="3" stroke-linecap="round"/>
+      <line x1="120" y1="158" x2="130" y2="180" stroke="#6ee7b7" stroke-width="3" stroke-linecap="round"/>
+      <!-- Stars on piñata -->
+      <text x="68" y="105" font-size="18">⭐</text>
+      <text x="98" y="90" font-size="14">🌸</text>
+      <text x="85" y="125" font-size="16">💫</text>
+      <defs>
+        <linearGradient id="pg1" x1="0" y1="0" x2="1" y2="1">
+          <stop offset="0%" stop-color="#f9a8d4" stop-opacity="0.8"/>
+          <stop offset="50%" stop-color="#c4b5fd" stop-opacity="0.7"/>
+          <stop offset="100%" stop-color="#fde68a" stop-opacity="0.7"/>
+        </linearGradient>
+      </defs>
+    </svg>
+  </div>
+
+  <p class="pinata-title" style="color:var(--rose)">💗 Break me for a surprise!</p>
+
+  <div class="progress-bar-wrap">
+    <div id="progress-fill"></div>
+  </div>
+  <p id="hit-counter">Hits: 0 / 10</p>
+
+  <div id="final-card">
+    <h2>I LOVE YOU! 💖</h2>
+    <p>Hope you liked it...</p>
+    <p class="sig">With love ~ Sri 🌟</p>
+  </div>
+</section>
+
+<script>
+// ===== STARS CANVAS =====
+const canvas = document.getElementById('stars-canvas');
+const ctx = canvas.getContext('2d');
+let stars = [];
+let shootingStars = [];
+
+function resizeCanvas() {
+  canvas.width = window.innerWidth;
+  canvas.height = document.body.scrollHeight;
+  initStars();
+}
+
+function initStars() {
+  stars = [];
+  const count = Math.floor((canvas.width * canvas.height) / 4000);
+  for (let i = 0; i < count; i++) {
+    stars.push({
+      x: Math.random() * canvas.width,
+      y: Math.random() * canvas.height,
+      r: Math.random() * 1.5 + 0.3,
+      a: Math.random(),
+      da: (Math.random() - 0.5) * 0.008,
+      color: ['#fffde7','#c4b5fd','#f9a8d4','#6ee7b7'][Math.floor(Math.random()*4)]
+    });
+  }
+}
+
+function drawStars() {
+  ctx.clearRect(0, 0, canvas.width, canvas.height);
+  // Deep navy gradient bg
+  const grad = ctx.createLinearGradient(0, 0, 0, canvas.height);
+  grad.addColorStop(0, '#060918');
+  grad.addColorStop(0.5, '#0a0e27');
+  grad.addColorStop(1, '#080b1e');
+  ctx.fillStyle = grad;
+  ctx.fillRect(0, 0, canvas.width, canvas.height);
+
+  stars.forEach(s => {
+    s.a += s.da;
+    if (s.a < 0.1 || s.a > 1) s.da *= -1;
+    ctx.beginPath();
+    ctx.arc(s.x, s.y, s.r, 0, Math.PI * 2);
+    ctx.fillStyle = s.color;
+    ctx.globalAlpha = s.a;
+    ctx.fill();
+    ctx.globalAlpha = 1;
+  });
+
+  shootingStars.forEach((ss, i) => {
+    ctx.beginPath();
+    ctx.moveTo(ss.x, ss.y);
+    ctx.lineTo(ss.x - ss.len * Math.cos(ss.angle), ss.y - ss.len * Math.sin(ss.angle));
+    const g = ctx.createLinearGradient(ss.x, ss.y, ss.x - ss.len * Math.cos(ss.angle), ss.y - ss.len * Math.sin(ss.angle));
+    g.addColorStop(0, `rgba(255,255,255,${ss.alpha})`);
+    g.addColorStop(1, 'rgba(255,255,255,0)');
+    ctx.strokeStyle = g;
+    ctx.lineWidth = 1.5;
+    ctx.stroke();
+    ss.x += Math.cos(ss.angle) * ss.speed;
+    ss.y += Math.sin(ss.angle) * ss.speed;
+    ss.alpha -= 0.015;
+    if (ss.alpha <= 0) shootingStars.splice(i, 1);
+  });
+
+  requestAnimationFrame(drawStars);
+}
+
+function spawnShootingStar() {
+  shootingStars.push({
+    x: Math.random() * canvas.width * 0.7,
+    y: Math.random() * canvas.height * 0.4,
+    angle: Math.PI / 4 + (Math.random() - 0.5) * 0.3,
+    speed: 8 + Math.random() * 6,
+    len: 60 + Math.random() * 60,
+    alpha: 0.9
+  });
+}
+
+window.addEventListener('resize', resizeCanvas);
+resizeCanvas();
+drawStars();
+setInterval(spawnShootingStar, 3000);
+
+// ===== SECTION 1: FLOWERS =====
+// Heart shape points
+function heartPoints(n) {
+  const pts = [];
+  const cx = 210, cy = 190, scale = 88;
+  for (let i = 0; i < n; i++) {
+    const t = (i / n) * 2 * Math.PI;
+    const x = cx + scale * (16 * Math.pow(Math.sin(t), 3)) / 16;
+    const y = cy - scale * (13 * Math.cos(t) - 5 * Math.cos(2*t) - 2 * Math.cos(3*t) - Math.cos(4*t)) / 16;
+    pts.push({x, y});
+  }
+  return pts;
+}
+
+const flowerEmojis = ['🌸','🌺','🌼','🌻','🌹','🪷','💐','🌷','🌸','🌺','🌼','🌻'];
+const stage = document.getElementById('flower-stage');
+const nFlowers = 52;
+const pts = heartPoints(nFlowers);
+
+let flowersBloomed = 0;
+pts.forEach((pt, i) => {
+  const el = document.createElement('div');
+  el.className = 'flower';
+  el.style.left = (pt.x - 18) + 'px';
+  el.style.top = (pt.y - 18) + 'px';
+  el.style.fontSize = (1.2 + Math.random() * 0.8) + 'rem';
+  el.textContent = flowerEmojis[i % flowerEmojis.length];
+  stage.appendChild(el);
+  setTimeout(() => {
+    el.classList.add('bloom');
+    flowersBloomed++;
+    if (flowersBloomed === nFlowers) {
+      setTimeout(() => {
+        document.getElementById('heart-text').classList.add('show');
+        setTimeout(() => {
+          document.getElementById('intro-scroll-hint').style.display = 'block';
+          setTimeout(scrollToPin, 3500);
+        }, 1500);
+      }, 400);
+    }
+  }, i * 60 + 200);
+});
+
+function scrollToPin() {
+  document.getElementById('section-pin').classList.remove('section-hidden');
+  document.getElementById('section-pin').scrollIntoView({ behavior: 'smooth' });
+  setTimeout(resizeCanvas, 500);
+}
+
+// ===== SECTION 2: PIN =====
+let pinValue = '';
+const correctPin = '2112';
+
+function updateDots() {
+  for (let i = 0; i < 4; i++) {
+    document.getElementById('d' + i).classList.toggle('filled', i < pinValue.length);
+  }
+}
+
+function pinPress(d) {
+  if (pinValue.length >= 4) return;
+  pinValue += d;
+  updateDots();
+  if (pinValue.length === 4) {
+    setTimeout(checkPin, 300);
+  }
+}
+
+function pinDelete() {
+  pinValue = pinValue.slice(0, -1);
+  updateDots();
+  document.getElementById('pin-error').style.display = 'none';
+}
+
+function checkPin() {
+  if (pinValue === correctPin) {
+    document.getElementById('section-pin').style.opacity = '0';
+    document.getElementById('section-pin').style.transition = 'opacity 0.8s';
+    setTimeout(() => {
+      document.getElementById('section-jar').classList.remove('section-hidden');
+      document.getElementById('section-jar').scrollIntoView({ behavior: 'smooth' });
+      setTimeout(resizeCanvas, 500);
+    }, 800);
+  } else {
+    document.getElementById('pin-error').style.display = 'block';
+    pinValue = '';
+    updateDots();
+    setTimeout(() => {
+      document.getElementById('pin-error').style.display = 'none';
+    }, 2000);
+  }
+}
+
+// ===== SECTION 3: JAR =====
+let jarShaken = false;
+let jarShakeCount = 0;
+
+function shakeJar() {
+  const jarSvg = document.getElementById('jar-svg');
+  jarSvg.classList.remove('jar-shake');
+  void jarSvg.offsetWidth;
+  jarSvg.classList.add('jar-shake');
+  jarShakeCount++;
+
+  if (jarShakeCount >= 3 && !jarShaken) {
+    jarShaken = true;
+    setTimeout(() => {
+      document.getElementById('jar-wrap').style.pointerEvents = 'none';
+      document.getElementById('jar-msg').style.display = 'block';
+    }, 600);
+  }
+}
+
+function showFlipCard() {
+  document.getElementById('jar-msg').style.display = 'none';
+  document.getElementById('flip-wrapper').style.display = 'block';
+}
+
+let cardFlipped = false;
+function flipCard() {
+  if (cardFlipped) return;
+  document.getElementById('flip-card').classList.add('flipped');
+  cardFlipped = true;
+  setTimeout(() => {
+    document.getElementById('jar-scroll-hint').style.display = 'block';
+    setTimeout(scrollToBouquet, 3000);
+  }, 1200);
+}
+
+function scrollToBouquet() {
+  buildBouquet();
+  document.getElementById('section-bouquet').classList.remove('section-hidden');
+  document.getElementById('section-bouquet').scrollIntoView({ behavior: 'smooth' });
+  setTimeout(resizeCanvas, 500);
+}
+
+// ===== SECTION 4: BOUQUET =====
+function buildBouquet() {
+  const bStage = document.getElementById('bouquet-stage');
+  bStage.innerHTML = '';
+
+  const flowers = ['🌹','🌺','🌸','🌼','🌻','🪷','🌷','💐'];
+
+  // === "I" — left column, x around 30 ===
+  const iPositions = [
+    // Top bar
+    {x:10,y:20},{x:28,y:20},{x:46,y:20},
+    // Stem
+    {x:28,y:45},{x:28,y:70},{x:28,y:95},{x:28,y:120},{x:28,y:145},
+    // Bottom bar
+    {x:10,y:165},{x:28,y:165},{x:46,y:165}
+  ];
+
+  // === Heart ❤ — centered around x:200, y:100 ===
+  const heartPts2 = [];
+  for (let i = 0; i < 26; i++) {
+    const t = (i / 26) * 2 * Math.PI;
+    const hx = 200 + 52 * (16 * Math.pow(Math.sin(t), 3)) / 16;
+    const hy = 105 - 52 * (13*Math.cos(t) - 5*Math.cos(2*t) - 2*Math.cos(3*t) - Math.cos(4*t)) / 16;
+    heartPts2.push({x: hx, y: hy});
+  }
+
+  // === "U" — right side, x from 340 to 400 ===
+  const uPositions = [
+    // Left stem of U
+    {x:342,y:20},{x:342,y:48},{x:342,y:76},{x:342,y:104},{x:342,y:132},
+    // Right stem of U
+    {x:400,y:20},{x:400,y:48},{x:400,y:76},{x:400,y:104},{x:400,y:132},
+    // Bottom curve of U
+    {x:352,y:155},{x:363,y:166},{x:375,y:170},{x:388,y:166},{x:398,y:155}
+  ];
+
+  const allPts = [...iPositions, ...heartPts2, ...uPositions];
+
+  allPts.forEach((pt, i) => {
+    const el = document.createElement('div');
+    el.className = 'bouquet-flower';
+    el.style.left = pt.x + 'px';
+    el.style.top = pt.y + 'px';
+    el.style.fontSize = (1.4 + Math.random()*0.5)+'rem';
+    el.textContent = flowers[i % flowers.length];
+    el.style.animationDelay = (i * 55) + 'ms';
+    bStage.appendChild(el);
+  });
+
+  const totalDelay = allPts.length * 55 + 800;
+  setTimeout(() => {
+    document.getElementById('bouquet-scroll-hint').style.display = 'block';
+    setTimeout(scrollToFortune, 3500);
+  }, totalDelay);
+}
+
+function scrollToFortune() {
+  document.getElementById('section-fortune').classList.remove('section-hidden');
+  document.getElementById('section-fortune').scrollIntoView({ behavior: 'smooth' });
+  setTimeout(resizeCanvas, 500);
+}
+
+// ===== SECTION 5: FORTUNE COOKIES =====
+const cookieMsgs = [
+  "You are the sweetest 🍯",
+  "I'm so lucky to have you 🍀",
+  "God really took his time when creating you, cuz look at — DAMN! 🔥😂"
+];
+let brokenCount = 0;
+
+function breakCookie(idx) {
+  const el = document.getElementById('c' + idx);
+  if (el.dataset.broken) return;
+  el.dataset.broken = '1';
+  el.style.opacity = '0.3';
+  el.style.pointerEvents = 'none';
+
+  brokenCount++;
+  const row = document.getElementById('broken-cookies-row');
+  const wrap = document.createElement('div');
+  wrap.className = 'cookie-broken';
+  wrap.style.display = 'flex';
+  wrap.innerHTML = `
+    <span style="font-size:2rem">🥠💥</span>
+    <div class="cookie-msg">${cookieMsgs[idx]}</div>
+  `;
+  row.appendChild(wrap);
+
+  if (brokenCount === 3) {
+    setTimeout(() => {
+      document.getElementById('fortune-scroll-hint').style.display = 'block';
+      // Show a continue button as reliable trigger
+      const btn = document.createElement('button');
+      btn.textContent = '✨ Continue to the finale...';
+      btn.style.cssText = `
+        margin-top: 24px;
+        background: linear-gradient(135deg, rgba(249,168,212,0.2), rgba(196,181,253,0.15));
+        border: 1px solid rgba(249,168,212,0.4);
+        border-radius: 50px;
+        color: #fde68a;
+        font-family: 'Dancing Script', cursive;
+        font-size: 1.3rem;
+        padding: 14px 32px;
+        cursor: pointer;
+        text-shadow: 0 0 10px rgba(245,200,66,0.5);
+        box-shadow: 0 0 20px rgba(249,168,212,0.15);
+        transition: all 0.2s;
+      `;
+      btn.onmouseover = () => btn.style.background = 'linear-gradient(135deg, rgba(249,168,212,0.35), rgba(196,181,253,0.25))';
+      btn.onmouseout = () => btn.style.background = 'linear-gradient(135deg, rgba(249,168,212,0.2), rgba(196,181,253,0.15))';
+      btn.onclick = () => { btn.remove(); scrollToPinata(); };
+      document.getElementById('section-fortune').appendChild(btn);
+      // Also auto-advance after delay
+      setTimeout(scrollToPinata, 4000);
+    }, 800);
+  }
+}
+
+function scrollToPinata() {
+  const pinataSection = document.getElementById('section-pinata');
+  pinataSection.classList.remove('section-hidden');
+  pinataSection.style.display = 'flex';
+  setTimeout(() => {
+    pinataSection.scrollIntoView({ behavior: 'smooth' });
+    setTimeout(resizeCanvas, 500);
+  }, 100);
+}
+
+// ===== SECTION 6: PIÑATA =====
+let hitCount = 0;
+const maxHits = 10;
+const burstItems = ['💖','⭐','🌸','💫','🌟','✨','🎊','🎉','💕','🌺','💐','🦋'];
+
+function hitPinata() {
+  if (hitCount >= maxHits) return;
+  hitCount++;
+
+  const svg = document.getElementById('pinata-svg');
+  svg.classList.remove('hit');
+  void svg.offsetWidth;
+  svg.classList.add('hit');
+
+  document.getElementById('progress-fill').style.width = (hitCount / maxHits * 100) + '%';
+  document.getElementById('hit-counter').textContent = `Hits: ${hitCount} / ${maxHits}`;
+
+  // Burst a few particles
+  spawnBurst(3 + Math.floor(hitCount/2));
+
+  if (hitCount >= maxHits) {
+    // Big burst!
+    spawnBurst(30);
+    svg.style.opacity = '0.2';
+    svg.style.transform = 'scale(0.8) rotate(20deg)';
+    svg.style.transition = 'all 0.5s ease';
+    svg.style.pointerEvents = 'none';
+
+    setTimeout(() => {
+      document.getElementById('final-card').style.display = 'block';
+      spawnBurst(20);
+    }, 700);
+  }
+}
+
+function spawnBurst(count) {
+  const pinataEl = document.getElementById('pinata-svg');
+  const rect = pinataEl.getBoundingClientRect();
+  const cx = rect.left + rect.width / 2;
+  const cy = rect.top + rect.height / 2;
+
+  for (let i = 0; i < count; i++) {
+    const el = document.createElement('div');
+    el.className = 'burst-particle';
+    el.textContent = burstItems[Math.floor(Math.random() * burstItems.length)];
+    const angle = Math.random() * 360;
+    const dist = 100 + Math.random() * 250;
+    const dx = Math.cos(angle * Math.PI/180) * dist;
+    const dy = Math.sin(angle * Math.PI/180) * dist - 80;
+    const rot = (Math.random() - 0.5) * 720 + 'deg';
+    el.style.left = cx + 'px';
+    el.style.top = cy + 'px';
+    el.style.setProperty('--dx', dx + 'px');
+    el.style.setProperty('--dy', dy + 'px');
+    el.style.setProperty('--rot', rot);
+    el.style.animationDelay = (Math.random() * 0.3) + 's';
+    el.style.fontSize = (1.2 + Math.random() * 1.2) + 'rem';
+    document.body.appendChild(el);
+    setTimeout(() => el.remove(), 2000);
+  }
+}
+
+// Observe section visibility for canvas resize
+const observer = new MutationObserver(() => setTimeout(resizeCanvas, 200));
+observer.observe(document.body, { childList: true, subtree: true, attributes: true, attributeFilter: ['class'] });
+</script>
+</body>
+</html>
